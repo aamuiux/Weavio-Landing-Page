@@ -585,7 +585,7 @@ html:has(.v2) {
     --top: 90px;
     --row: clamp(64px, 8.6svh, 80px); /* the title row that stays in view */
     --pad: calc((var(--row) - 44px) / 2); /* the same space above, below and left of the number */
-    --card: clamp(350px, calc(100svh - var(--top) - 4 * var(--row) - 20px), 500px);
+    --card: clamp(350px, calc(100svh - var(--top) - 4 * var(--row) - 20px), 408px);
   }
   .pile > li {
     position: sticky;
@@ -610,7 +610,7 @@ html:has(.v2) {
     height: var(--row);
   }
   .pile-text {
-    margin-top: 8px !important;
+    margin: 8px 0 24px !important; /* the drawing sits close under the sentence */
     padding-left: 60px;
   }
   .pile-left {
@@ -620,7 +620,7 @@ html:has(.v2) {
   }
   .pile-art {
     display: block;
-    flex: 0 1 172px;
+    flex: 0 1 196px;
     min-height: 0;
     width: calc(100% - 60px);
     margin: auto 0 4px 60px; /* bottom left, in line with the sentence */
