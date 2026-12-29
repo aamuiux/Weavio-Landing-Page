@@ -372,7 +372,15 @@ export function Interface() {
           ))}
         </ul>
 
-        <h3 className="mt-16 flex items-center gap-2 text-[18px] font-semibold"><V2Icon name="layout" /><T k={ux.explore} /></h3>
+        <div className="mt-16 md:mt-20">
+          <h3 className="display max-w-[30ch] text-[26px] sm:text-[34px] lg:text-[38px]"><T k={ux.see.title} /></h3>
+          <p className="mt-4 text-[17px] leading-relaxed text-ink-2">
+            <span className="block"><T k={ux.see.p1} /></span>
+            <span className="block"><T k={ux.see.p2} /></span>
+          </p>
+        </div>
+
+        <h4 className="mt-10 flex items-center gap-2 text-[18px] font-semibold"><V2Icon name="layout" /><T k={ux.explore} /></h4>
 
         <div role="group" aria-label="Weavio modules" className="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] md:hidden">
           {ux.tabs.map((s) => (

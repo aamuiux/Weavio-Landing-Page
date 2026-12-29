@@ -3,7 +3,7 @@
 // Google Sheet or email-relay webhook) before going live. Without it, requests are
 // validated and logged on the server only.
 
-// v1 also sends a job title; the v2 form does not, so it is optional here.
+// The forms also send a job title; requests without one are still accepted.
 const required = ["name", "company", "mobile", "size", "interest"] as const;
 
 export async function POST(req: Request) {

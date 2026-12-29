@@ -1,23 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { hero, nav, phone, phoneHref, phoneL } from "@/content/copyV2";
+import { hero, nav, phone, phoneHref } from "@/content/copyV2";
 import type { L } from "@/content/copy";
 import { T } from "../T";
 import type { ScreenId } from "../app/AppScreens";
-import { DemoPill, Dropdown, Icon, LangSwitch, type Menu } from "../Nav";
+import { DemoPill, Dropdown, Icon, type Menu } from "../Nav";
 import { Edge } from "../Edge";
 import { Stamp } from "../Stamp";
-import { useT } from "@/lib/lang";
+import { setLang, useLang, useT } from "@/lib/lang";
 import { TallScreen } from "./Screens";
 import { Logo, V2Icon } from "./ui";
 
 /* ---------------- 01 navigation ---------------- */
 const menus: Menu[] = [
-  { id: "how", l: nav.how, href: "#how" },
   {
-    id: "modules",
-    l: nav.modules,
+    id: "features",
+    l: nav.features,
     items: [
       { href: "#m-merchandising", l: { bn: "মার্চেন্ডাইজিং", en: "Merchandising" }, d: { bn: "বায়ারের অর্ডার ও দৈনন্দিন কাজ", en: "Buyer orders and daily work" }, tone: "bg-[#f59e0b]", icon: "tag" },
       { href: "#m-production", l: { bn: "প্রোডাকশন", en: "Production" }, d: { bn: "অগ্রগতি ও প্রোডাকশন রিপোর্ট", en: "Progress and production reports" }, tone: "bg-[#10b981]", icon: "layers" },
@@ -36,9 +35,31 @@ const menus: Menu[] = [
       { href: "#start", l: { bn: "শুরু করার ধাপ", en: "Getting started" }, d: { bn: "পাঁচ ধাপে বাস্তবায়ন", en: "Implementation in five steps" }, tone: "bg-[#6366f1]", icon: "steps" },
     ],
   },
-  { id: "pricing", l: nav.pricing, href: "#pricing" },
   { id: "stories", l: nav.stories, href: "#stories" },
+  { id: "pricing", l: nav.pricing, href: "#pricing" },
+  { id: "contact", l: nav.contact, href: "#contact" },
 ];
+
+/** বাংলা | EN: both languages in view, the current one in full ink. */
+function LangPair({ className = "" }: { className?: string }) {
+  const lang = useLang();
+  return (
+    <div role="group" aria-label={lang === "bn" ? "ভাষা" : "Language"} className={`flex h-11 shrink-0 items-center rounded-full border border-[var(--hair-2)] bg-white/70 px-1.5 text-[15px] lg:max-xl:px-1 ${className}`}>
+      {(["bn", "en"] as const).map((l) => (
+        <button
+          key={l}
+          type="button"
+          lang={l}
+          aria-pressed={lang === l}
+          onClick={() => setLang(l)}
+          className={`h-full px-2.5 transition-colors lg:max-xl:px-2 ${l === "en" ? "relative before:absolute before:left-0 before:top-1/2 before:h-4 before:w-px before:-translate-y-1/2 before:bg-[var(--hair-2)]" : ""} ${lang === l ? "font-semibold text-ink" : "font-medium text-ink-3 hover:text-ink"}`}
+        >
+          {l === "bn" ? "বাংলা" : "EN"}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export function NavV2() {
   const [open, setOpen] = useState<string | null>(null);
@@ -79,7 +100,7 @@ export function NavV2() {
           <span className="hidden text-[12px] leading-none text-ink-3 sm:block"><T k={{ bn: "গার্মেন্টস ও টেক্সটাইল ERP", en: "Apparel & textile ERP" }} /></span>
         </a>
 
-        <nav aria-label={t({ bn: "প্রধান মেনু", en: "Main" })} className="mx-auto hidden items-center gap-0.5 lg:flex [&>a]:whitespace-nowrap [&>div>button]:whitespace-nowrap lg:max-xl:gap-0 lg:max-xl:[&>a]:px-2 lg:max-xl:[&>a]:text-[14px] lg:max-xl:[&>div>button]:px-2 lg:max-xl:[&>div>button]:text-[14px]">
+        <nav aria-label={t({ bn: "প্রধান মেনু", en: "Main" })} className="mx-auto hidden items-center gap-0.5 lg:flex [&>a]:whitespace-nowrap [&>div>button]:whitespace-nowrap lg:max-xl:gap-0 lg:max-xl:[&>a]:px-1.5 lg:max-xl:[&>a]:text-[14px] lg:max-xl:[&>div>button]:px-1.5 lg:max-xl:[&>div>button]:text-[14px]">
           {menus.map((m) =>
             m.items ? (
               <Dropdown key={m.id} m={m} open={open === m.id} setOpen={setOpen} />
@@ -95,12 +116,12 @@ export function NavV2() {
           <a
             href={phoneHref}
             aria-label={`${t(nav.talk)}: ${phone}`}
-            className="hidden h-11 items-center gap-2 rounded-full px-3 text-[15px] font-medium text-ink transition-colors hover:bg-white/70 xl:flex"
+            className="hidden h-11 min-w-11 items-center justify-center gap-2 rounded-full px-2 text-[14px] font-medium text-ink transition-colors hover:bg-white/70 lg:flex"
           >
-            <V2Icon name="phone" className="size-[17px]" />
-            <span className="hidden tnum 2xl:inline"><T k={phoneL} /></span>
+            <V2Icon name="phone" className="size-[17px] shrink-0" />
+            <span className="hidden whitespace-nowrap xl:inline"><T k={nav.talk} />: <span className="tnum font-semibold">{phone}</span></span>
           </a>
-          <LangSwitch className="hidden sm:flex" />
+          <LangPair className="hidden sm:flex" />
           <DemoPill className="hidden whitespace-nowrap md:flex" />
           <button
             type="button"
@@ -140,8 +161,11 @@ export function NavV2() {
               ),
             )}
             <div className="mt-4 flex items-center justify-between px-1">
-              <LangSwitch />
-              <a href={phoneHref} className="flex items-center gap-2 text-[15px] text-ink-2 tnum"><V2Icon name="phone" className="size-4" /><T k={phoneL} /></a>
+              <LangPair />
+              <a href={phoneHref} className="flex min-h-11 items-center gap-2.5 text-ink">
+                <V2Icon name="phone" className="size-[18px]" />
+                <span className="leading-tight"><span className="block text-[13px] text-ink-2"><T k={nav.talk} /></span><span className="tnum text-[16px] font-semibold">{phone}</span></span>
+              </a>
             </div>
             <DemoPill className="mt-3 w-full justify-center" onClick={() => setSheet(false)} />
           </nav>
@@ -223,7 +247,10 @@ export function HeroV2() {
           <T k={hero.body} />
         </p>
 
-        <p className="tnum mt-5 whitespace-nowrap font-display text-[min(16px,4.3vw)] text-ink sm:text-[20px]"><T k={hero.price} /></p>
+        <p className="mt-5 whitespace-nowrap text-ink">
+          <span className="block text-[min(15px,4vw)] font-medium sm:text-[18px]"><T k={hero.fit} /></span>
+          <span className="tnum mt-1 block font-display text-[min(18px,4.7vw)] sm:text-[24px]"><T k={hero.price} /></span>
+        </p>
 
         <div className="mt-6 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
           <a href="#demo" className="btn btn--demo h-12 w-full rounded-full px-6 text-[16px] shadow-[0_12px_28px_-14px_rgb(176_134_0/0.7)] sm:w-auto">

@@ -78,7 +78,7 @@ export function FinaleV2() {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
     const errs: Record<string, string> = {};
-    for (const k of ["name", "company", "mobile", "size", "interest"]) if (!data[k]?.trim()) errs[k] = t(finale.required);
+    for (const k of ["name", "company", "mobile", "title", "size", "interest"]) if (!data[k]?.trim()) errs[k] = t(finale.required);
     if (data.mobile && !/^01\d{9}$/.test(data.mobile.replace(/[\s-]/g, ""))) errs.mobile = t(finale.badMobile);
     setErrors(errs);
     if (Object.keys(errs).length) {
@@ -152,10 +152,15 @@ export function FinaleV2() {
                     {err(k)}
                   </label>
                 ))}
-                <label className="flex flex-col gap-2 sm:col-span-2">
+                <label className="flex flex-col gap-2">
                   <span className="text-[15px] font-medium"><T k={f.mobile.label} /></span>
                   <input name="mobile" type="tel" inputMode="numeric" autoComplete="tel" placeholder={t(f.mobile.ph)} aria-invalid={!!errors.mobile} aria-describedby={errors.mobile ? "mobile-err" : undefined} className={`${input} ${border("mobile")} placeholder:text-ink-3`} />
                   {err("mobile")}
+                </label>
+                <label className="flex flex-col gap-2">
+                  <span className="text-[15px] font-medium"><T k={f.title.label} /></span>
+                  <input name="title" type="text" autoComplete="organization-title" placeholder={t(f.title.ph)} aria-invalid={!!errors.title} aria-describedby={errors.title ? "title-err" : undefined} className={`${input} ${border("title")} placeholder:text-ink-3`} />
+                  {err("title")}
                 </label>
                 <label className="flex flex-col gap-2">
                   <span className="text-[15px] font-medium"><T k={f.size.label} /></span>
@@ -172,6 +177,10 @@ export function FinaleV2() {
                     {f.interest.opts.map((o) => <option key={o.en} value={o.en}>{t(o)}</option>)}
                   </select>
                   {err("interest")}
+                </label>
+                <label className="flex flex-col gap-2 sm:col-span-2">
+                  <span className="text-[15px] font-medium"><T k={f.notes.label} /></span>
+                  <textarea name="notes" rows={3} placeholder={t(f.notes.ph)} className="w-full rounded-[14px] border border-[var(--hair-2)] bg-white px-4 py-3 text-[17px] text-ink outline-none transition-colors placeholder:text-ink-3 focus:border-blue" />
                 </label>
                 <div className="flex flex-col gap-3 pt-1 sm:col-span-2">
                   <button type="submit" disabled={status === "sending"} className="btn btn--demo w-full rounded-full px-8 text-[18px] disabled:opacity-60 sm:min-h-14 sm:w-fit">
@@ -201,7 +210,6 @@ export function FooterV2() {
         <div className="md:col-span-5">
           <Logo invert className="h-[44px]" />
           <p className="mt-5 max-w-[42ch] text-[16px] text-white/80"><T k={footer.about} /></p>
-          <p className="display mt-6 max-w-[18ch] text-[26px]"><T k={finale.motto} /></p>
         </div>
         <div className="md:col-span-2">
           <h2 className="text-[15px] font-semibold"><T k={footer.software} /></h2>
