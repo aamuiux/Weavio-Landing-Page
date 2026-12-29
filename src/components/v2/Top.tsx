@@ -119,7 +119,7 @@ export function NavV2() {
             className="hidden h-11 min-w-11 items-center justify-center gap-2 rounded-full px-2 text-[14px] font-medium text-ink transition-colors hover:bg-white/70 lg:flex"
           >
             <V2Icon name="phone" className="size-[17px] shrink-0" />
-            <span className="hidden whitespace-nowrap xl:inline"><T k={nav.talk} />: <span className="tnum font-semibold">{phone}</span></span>
+            <span className="tnum hidden whitespace-nowrap text-[15px] font-semibold min-[1140px]:inline">{phone}</span>
           </a>
           <LangPair className="hidden sm:flex" />
           <DemoPill className="hidden whitespace-nowrap md:flex" />
@@ -162,9 +162,9 @@ export function NavV2() {
             )}
             <div className="mt-4 flex items-center justify-between px-1">
               <LangPair />
-              <a href={phoneHref} className="flex min-h-11 items-center gap-2.5 text-ink">
+              <a href={phoneHref} aria-label={`${t(nav.talk)}: ${phone}`} className="flex min-h-11 items-center gap-2.5 text-ink">
                 <V2Icon name="phone" className="size-[18px]" />
-                <span className="leading-tight"><span className="block text-[13px] text-ink-2"><T k={nav.talk} /></span><span className="tnum text-[16px] font-semibold">{phone}</span></span>
+                <span className="tnum text-[16px] font-semibold">{phone}</span>
               </a>
             </div>
             <DemoPill className="mt-3 w-full justify-center" onClick={() => setSheet(false)} />

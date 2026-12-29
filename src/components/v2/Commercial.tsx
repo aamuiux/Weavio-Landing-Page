@@ -210,6 +210,7 @@ export function FooterV2() {
         <div className="md:col-span-5">
           <Logo invert className="h-[44px]" />
           <p className="mt-5 max-w-[42ch] text-[16px] text-white/80"><T k={footer.about} /></p>
+          <a href="#demo" className="btn btn--demo btn--sm mt-7 rounded-full"><T k={nav.demo} /></a>
         </div>
         <div className="md:col-span-2">
           <h2 className="text-[15px] font-semibold"><T k={footer.software} /></h2>
@@ -230,7 +231,6 @@ export function FooterV2() {
             <a href={`mailto:${email}`} className="hover:text-white">{email}</a>
             <span>{footer.address}</span>
           </address>
-          <a href="#demo" className="btn btn--demo btn--sm mt-6 rounded-full"><T k={nav.demo} /></a>
         </div>
       </div>
       <div className="border-t border-white/10">
