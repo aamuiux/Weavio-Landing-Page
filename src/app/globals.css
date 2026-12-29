@@ -483,6 +483,102 @@ html:has(.v2) {
   scroll-padding-top: 88px !important; /* outranks the unlayered v1 value */
 }
 
+/* v2 on phones: the factory day. The hour gets its own band of sky above the roof, and the card takes
+   the height that is left, so nothing slides under the menu when the browser's bars are showing */
+@media (max-width: 639px) {
+  .v2 .day {
+    --sky: max(144px, 30px + 30.5vw);
+    --card: max(52svh, 380px);
+  }
+  .v2 .day :has(> .skylayer) {
+    aspect-ratio: auto !important;
+    height: var(--sky) !important;
+  }
+  .v2 .day :has(> .daylayer) {
+    height: var(--card) !important;
+    min-height: 0 !important;
+  }
+  /* the handset or sheet rests on the card's bottom edge, but never climbs over the lines above it */
+  .v2 .day .daylayer > .card > :last-child {
+    position: relative !important;
+    inset: auto !important;
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    height: auto !important;
+    min-height: 0;
+    margin: 16px -20px -20px;
+  }
+  .v2 .day .daylayer > .card > :last-child > :last-child {
+    position: relative !important;
+    inset: auto !important;
+    flex: none;
+    margin: auto 20px -24px;
+  }
+  /* the sheet carries a note on its top edge, so it keeps more room */
+  .v2 .day .daylayer > .card > :last-child:not(:has(> .rounded-\[40px\])) {
+    margin-top: 56px;
+  }
+  /* no stars in the line of text */
+  .v2 .day .stars > :is(:nth-child(1), :nth-child(3), :nth-child(5)) {
+    display: none;
+  }
+  .v2 .day .daylayer > .card > :last-child > .rounded-\[40px\] {
+    align-self: flex-end;
+    margin: auto 16px -48px;
+  }
+}
+@media (max-width: 639px) and (max-height: 790px) {
+  .v2 .day .answer {
+    padding-block: 20px !important;
+  }
+  .v2 .day .answer > div {
+    margin-top: 16px !important;
+  }
+  .v2 .day .answer > span:last-child {
+    display: none;
+  }
+  .v2 .day .resolved .swatch {
+    padding-block: 12px !important;
+  }
+  .v2 .day .resolved .swatch > :first-child {
+    zoom: 0.84;
+  }
+  .v2 .day .resolved .swatch > a {
+    margin-top: 10px !important;
+  }
+}
+@media (max-width: 639px) and (max-height: 730px) {
+  .v2 .day {
+    --card: calc(100svh - 160px - var(--sky));
+  }
+  .v2 .day h2 {
+    font-size: 24px !important;
+  }
+}
+/* too short for the drawing: the sky stays as a strip that tells the hour */
+@media (max-width: 639px) and (max-height: 630px) {
+  .v2 .day {
+    --sky: 50px;
+  }
+  .v2 .day :has(> .skylayer) > :is(svg, .sun, .moon, .stars) {
+    display: none;
+  }
+  .v2 .day .skylayer {
+    background-size: 100% 150px !important;
+  }
+}
+@media (max-width: 400px) {
+  .v2 .day .turn {
+    max-width: none !important;
+    font-size: 18px !important;
+  }
+}
+@media (max-width: 360px) {
+  .v2 .day .daylayer h3 {
+    font-size: 17px !important;
+  }
+}
 /* rows that open and close (order cards, FAQ) */
 .fold {
   display: grid;
