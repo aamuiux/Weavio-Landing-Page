@@ -78,8 +78,7 @@ export const problem = {
     { head: { bn: "বিভাগগুলোর মধ্যে সমন্বয়ের অভাব", en: "Disconnected departments" }, body: { bn: "একটি বিভাগের কাজ কোথায় আটকে আছে, অন্য বিভাগ সময়মতো জানতে পারে না।", en: "One department doesn’t know where another department’s work stands." } },
     { head: { bn: "সফটওয়্যার আছে, সমাধান নেই", en: "Software that doesn’t fit" }, body: { bn: "ERP থাকলেও অনেক কাজ করতে হয় সফটওয়্যারের বাইরে।", en: "You have an ERP, but too much work still happens outside it." } },
   ],
-  close1: { bn: "আপনার কারখানায় তথ্যের অভাব নেই। তথ্যগুলোকে এক জায়গায় এনে কাজে লাগানোর সুযোগটাই আসল বিষয়।", en: "Your factory isn’t short of information. The challenge is bringing that information together and making it useful." },
-  close2: { bn: "ব্যবসা পরিচালনার চেয়ে ব্যবসার খবর জোগাড় করতেই যেন বেশি সময় না যায়।", en: "Running your business shouldn’t mean spending half your time finding out what’s happening in it." },
+  close: { bn: "ব্যবসা পরিচালনার চেয়ে ব্যবসার খবর জোগাড় করতেই যেন বেশি সময় না যায়।", en: "Running your business shouldn’t mean spending half your time finding out what’s happening in it." },
 };
 
 /* 05 see Weavio in action */

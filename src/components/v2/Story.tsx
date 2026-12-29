@@ -73,10 +73,7 @@ export function Pains() {
             </li>
           ))}
         </ul>
-        <div className="mt-14 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <p className="text-[18px] text-ink-2 lg:col-span-5"><T k={problem.close1} /></p>
-          <p className="display text-[26px] sm:text-[34px] lg:col-span-7"><T k={problem.close2} /></p>
-        </div>
+        <p className="display mt-12 max-w-[34ch] text-[26px] sm:text-[34px]"><T k={problem.close} /></p>
       </div>
       <Edge shape="belly" fill="var(--color-card)" />
     </section>
