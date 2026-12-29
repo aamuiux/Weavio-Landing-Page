@@ -5,9 +5,9 @@ import { credibility as cred1 } from "@/content/copy";
 import { credibility, order, problem } from "@/content/copyV2";
 import { T } from "../T";
 import { Edge } from "../Edge";
+import { Problems } from "../Problems";
 import { formatNum, useLang } from "@/lib/lang";
-import { Kicker, V2Icon, type V2IconName } from "./ui";
-import { Scene } from "./Scenes";
+import { Kicker, V2Icon } from "./ui";
 import { OrderDepts } from "./OrderDepts";
 import { ActIcon, type ActIconName } from "./ActIcons";
 
@@ -48,91 +48,12 @@ export function CredibilityV2() {
   );
 }
 
-/* ---------------- 04 the problem: one question, chased across the factory ---------------- */
-const stepIcon: V2IconName[] = ["mail", "phone", "sheet", "ship", "clock"];
-const STOPS = problem.steps.length;
-
-/** Scroll walks through the stops; clicking a stop scrolls to it, so both stay in step. */
-export function Chase() {
-  const ref = useRef<HTMLElement>(null);
-  const [at, setAt] = useState(0);
-
-  useEffect(() => {
-    const read = () => {
-      const el = ref.current;
-      if (!el) return;
-      const p = -el.getBoundingClientRect().top / Math.max(1, el.offsetHeight - window.innerHeight);
-      setAt(Math.min(STOPS - 1, Math.max(0, Math.floor(p * STOPS))));
-    };
-    read();
-    window.addEventListener("scroll", read, { passive: true });
-    window.addEventListener("resize", read);
-    return () => {
-      window.removeEventListener("scroll", read);
-      window.removeEventListener("resize", read);
-    };
-  }, []);
-
-  const go = (i: number) => {
-    const el = ref.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + ((i + 0.5) / STOPS) * (el.offsetHeight - window.innerHeight), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  };
-
+/* ---------------- 04 the problem: version 1's factory day on version 2's pale blue ---------------- */
+export function Day() {
   return (
-    <section ref={ref} id="problem" aria-labelledby="problem-title" data-sc-act="pin" data-sc-span="4.5" className="relative bg-[#e6f2fe]">
-      <div data-sc-stage className="flex h-[100svh] items-center overflow-hidden pb-3 pt-[82px] sm:pb-5 sm:pt-[92px]">
-        <div className="wrap grid w-full gap-4 lg:grid-cols-12 lg:items-end lg:gap-14">
-          <div className="lg:col-span-5">
-            <Kicker className="text-blue-ink max-sm:hidden"><T k={problem.kicker} /></Kicker>
-            <h2 id="problem-title" className="display mt-2 text-[25px] max-sm:mt-0 sm:text-[36px] lg:mt-3 xl:[@media(min-height:760px)]:text-[42px]">
-              <T k={problem.title} />
-            </h2>
-
-            <ol className="mt-4 flex justify-between gap-1 lg:mt-7 lg:min-h-[426px] lg:flex-col lg:justify-end lg:gap-1.5 xl:min-h-[400px]">
-              {problem.steps.map((s, i) => {
-                const on = at === i;
-                return (
-                  <li key={s.time.en}>
-                    <button
-                      type="button"
-                      onClick={() => go(i)}
-                      aria-current={on ? "step" : undefined}
-                      className={`flex w-full items-start gap-4 rounded-[22px] text-left transition-colors lg:p-2.5 lg:pr-5 ${on ? "lg:bg-white" : "lg:hover:bg-white/60"}`}
-                    >
-                      <span className={`grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,color,transform] duration-300 ${on ? "bg-navy text-yellow" : i < at ? "bg-blue-ink text-white" : "bg-white text-blue-ink"} ${on ? "max-lg:scale-110" : ""}`}>
-                        <V2Icon name={stepIcon[i]} />
-                      </span>
-                      <span className="min-w-0 flex-1 pt-2.5 max-lg:sr-only">
-                        <span className="flex items-baseline justify-between gap-3">
-                          <span className="text-[17px] font-semibold leading-6"><T k={s.who} /></span>
-                          <span className="text-[15px] text-ink-2"><T k={s.time} /></span>
-                        </span>
-                        <span className={`fold ${on ? "is-open" : ""}`}>
-                          <span className="block text-[16px] leading-relaxed text-ink-2"><span className="block pb-2 pt-1"><T k={s.text} /></span></span>
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-            {/* phones: the active stop's line, under the row of stops */}
-            <p className="mt-3 min-h-[3.4em] text-[15px] leading-snug text-ink-2 lg:hidden" aria-live="polite">
-              <span className="font-semibold text-ink"><T k={problem.steps[at].time} /> · <T k={problem.steps[at].who} />: </span>
-              <T k={problem.steps[at].text} />
-            </p>
-          </div>
-
-          <div className="h-[calc(100svh-326px)] min-h-[340px] lg:col-span-6 lg:col-start-7 lg:h-[calc(100svh-150px)] lg:max-h-[510px] lg:w-full lg:max-w-[560px] lg:justify-self-end">
-            <div className="relative h-full">
-            {problem.steps.map((s, i) => <Scene key={s.time.en} i={i} on={at === i} />)}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div id="problem" className="bg-[#e6f2fe]">
+      <Problems more="#how" />
+    </div>
   );
 }
 

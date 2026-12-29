@@ -44,7 +44,8 @@ const win = (i: number) => ({
   ["--b" as string]: W[i].b,
 });
 
-export function Problems() {
+/** `more` is where the last screen's link leads; version 2 of the page has its own section for it. */
+export function Problems({ more = "#features" }: { more?: string }) {
   return (
     <section aria-labelledby="problems-title" data-sc-act="pin" data-sc-span="5" className="peak day">
       <div data-sc-stage className="flex h-[100svh] items-center overflow-hidden pt-[84px] sm:pt-[96px]">
@@ -140,7 +141,7 @@ export function Problems() {
                 <AppFrame active="dashboard" title="Dashboard" compact actions={false}>
                   <DashboardBody dense mini />
                 </AppFrame>
-                <a href="#features" className="mt-4 inline-flex items-center gap-2 self-start text-[15px] font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+                <a href={more} className="mt-4 inline-flex items-center gap-2 self-start text-[15px] font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
                   <T k={solution.cta} />
                 </a>
               </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { NavV2, HeroV2, StickyBar } from "@/components/v2/Top";
-import { Chase, CredibilityV2, OrderStory, Pains } from "@/components/v2/Story";
+import { CredibilityV2, Day, OrderStory, Pains } from "@/components/v2/Story";
 import { BangladeshV2, Customize, Ecosystem, Interface, ModulesV2 } from "@/components/v2/Platform";
 import { PricingV2, ValueCalc } from "@/components/v2/Numbers";
 import { FaqV2, StartV2 } from "@/components/v2/Start";
@@ -23,7 +23,7 @@ export default function HomeV2() {
       <main>
         <HeroV2 />
         <CredibilityV2 />
-        <Chase />
+        <Day />
         <Pains />
         <OrderStory />
         <Ecosystem />

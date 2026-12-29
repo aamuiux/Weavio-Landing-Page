@@ -69,20 +69,9 @@ export const credibility = {
   next: { bn: "পরের নামটা হোক আপনার কারখানার", en: "Your factory could be next" },
 };
 
-/* 04 the problem */
+/* 04 the problem: the factory day itself comes from version 1 (problems in copy.ts) */
 export const problem = {
-  kicker: { bn: "একটি পরিচিত দৃশ্য", en: "Sound familiar?" },
-  title: { bn: "বায়ার অর্ডারের আপডেট চেয়েছেন। উত্তরটা কি আপনার কাছে আছে?", en: "Your buyer wants an order update. Do you have the answer?" },
-  // the PDF's story, one sentence per stop, with the time it costs (times are illustrative)
-  steps: [
-    { who: { bn: "বায়ার", en: "Buyer" }, kind: "mail", time: { bn: "১০:০২", en: "10:02" }, text: { bn: "বায়ার জানতে চান, অর্ডারটি সময়মতো শিপ হবে কি না।", en: "The buyer wants to know if the order will ship on time." } },
-    { who: { bn: "মার্চেন্ডাইজিং", en: "Merchandising" }, kind: "phone", time: { bn: "১০:০৫", en: "10:05" }, text: { bn: "মার্চেন্ডাইজারকে ফোন দিলেন। তিনি প্রোডাকশন টিমের কাছ থেকে খবর নিচ্ছেন।", en: "You call merchandising. They need an update from production." } },
-    { who: { bn: "প্রোডাকশন", en: "Production" }, kind: "sheet", time: { bn: "১০:৪০", en: "10:40" }, text: { bn: "প্রোডাকশন টিম Excel ফাইল আপডেট করছে।", en: "Production is updating a spreadsheet." } },
-    { who: { bn: "কমার্শিয়াল", en: "Commercial" }, kind: "ship", time: { bn: "১১:১৫", en: "11:15" }, text: { bn: "কমার্শিয়াল বিভাগ থেকে শিপমেন্টের তথ্য এখনও আসেনি।", en: "Commercial hasn’t sent the latest shipment information yet." } },
-    { who: { bn: "বায়ার এখনও অপেক্ষায়", en: "The buyer is still waiting" }, kind: "clock", time: { bn: "১১:৩০", en: "11:30" }, text: { bn: "একটা সাধারণ প্রশ্নের উত্তর পেতেই কথা বলতে হচ্ছে কয়েকজনের সঙ্গে।", en: "One simple question. Several phone calls." } },
-  ],
   everyday: { bn: "আর এটাই যদি প্রতিদিনের চিত্র হয়?", en: "And what if this happens every day?" },
-  elapsed: { bn: "১ ঘণ্টা ২৮ মিনিট পার। বায়ার এখনও উত্তর পাননি।", en: "1 hr 28 min later, still no answer." },
   pains: [
     { head: { bn: "তথ্য পেতে দেরি", en: "Delayed information" }, body: { bn: "সিদ্ধান্ত নেওয়ার সময় সঠিক রিপোর্টটি হাতে থাকে না।", en: "The report you need isn’t ready when you need to make a decision." } },
     { head: { bn: "Excel-\u2060এর ওপর নির্ভরতা", en: "Spreadsheet overload" }, body: { bn: "একই তথ্য বারবার এন্ট্রি করতে হয়, আবার হিসাবও মেলাতে হয়।", en: "Teams repeatedly enter, update and reconcile the same information." } },
@@ -109,7 +98,7 @@ export const order = {
     { name: "Production", state: { bn: "চলছে", en: "In progress" }, tone: "live", text: { bn: "কত পিস তৈরি হয়েছে, কত পিস বাকি।", en: "Review completed and remaining quantities." } },
     { name: "Commercial", state: { bn: "পরবর্তী ধাপ", en: "Up next" }, tone: "next", text: { bn: "শিপমেন্ট-সংক্রান্ত তথ্য পর্যালোচনা করুন।", en: "Review shipment-related information." } },
   ],
-  // sample order; the four lines add up to 6,200 of 8,000 and match the spreadsheet in the problem scene
+  // sample order; the four lines add up to 6,200 of 8,000
   details: {
     view: { bn: "বিস্তারিত", en: "Details" },
     buyer: {
